@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniMetrics TH — แบบทดสอบวัดระดับเชาวน์ปัญญา (IQ Test)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090D16',
+                        slateDark: '#111827',
+                        cardDark: '#161F33',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        electric: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090D16;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.07) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(22, 31, 51, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(.selected) {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-2px);
+        }
+        .option-btn.selected {
+            border-color: #FBBF24;
+            background: rgba(251, 191, 36, 0.12);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090D16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-300 flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-sky-400 p-[1px]">
+                    <div class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">CogniMetrics</span>
+                    <span class="ml-1.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">TH Standard</span>
+                </div>
+            </div>
+
+            <!-- Live Timer Badge (Visible only during test) -->
+            <div id="header-timer-box" class="hidden flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-inner">
+                <i data-lucide="timer" class="w-4 h-4 text-amber-400 animate-pulse"></i>
+                <span id="timer-display" class="font-mono font-bold text-base sm:text-lg text-amber-400 tracking-wider">15:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="start-screen" class="space-y-8 animate-fade-in">
+            <div class="text-center space-y-4 max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs sm:text-sm font-medium">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>แบบประเมินศักยภาพทางปัญญามาตรฐานสากล</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                    ทดสอบระดับ <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-sky-400">IQ ของคุณ</span><br class="hidden sm:inline"> อย่างแม่นยำและรอบด้าน
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    วัดความสามารถในการคิดวิเคราะห์ เชาวน์ปัญญาเชิงมิติสัมพันธ์ ตรรกะ และรูปแบบทางคณิตศาสตร์ ผ่านชุดข้อสอบที่ออกแบบมาเพื่อท้าทายขีดจำกัดทางความคิดของคุณ
+                </p>
+            </div>
+
+            <!-- Key Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">จำนวนข้อสอบ</p>
+                        <p class="text-xl font-bold text-white mt-0.5">15 ข้อ</p>
+                        <p class="text-xs text-slate-400 mt-1">เรียงจากง่ายไปยากตามลำดับ</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">เวลาจำกัด</p>
+                        <p class="text-xl font-bold text-white mt-0.5">15 นาที</p>
+                        <p class="text-xs text-slate-400 mt-1">เฉลี่ยข้อละ 1 นาที</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">ผลวิเคราะห์</p>
+                        <p class="text-xl font-bold text-white mt-0.5">IQ 85 - 145+</p>
+                        <p class="text-xs text-slate-400 mt-1">พร้อมกราฟ Bell Curve และเฉลย</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Categories Breakdown -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="compass" class="w-5 h-5 text-sky-400"></i>
+                    โครงสร้างข้อสอบ 4 หมวดหมู่หลัก
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 font-bold flex items-center justify-center text-sm">01</span>
+                        <div>
+                            <h3 class="font-medium text-slate-200 text-sm">อนุกรมตัวเลข (Number Sequences)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">จับรูปแบบความสัมพันธ์และแนวโน้มของตัวเลข</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 font-bold flex items-center justify-center text-sm">02</span>
+                        <div>
+                            <h3 class="font-medium text-slate-200 text-sm">มิติสัมพันธ์และเรขาคณิต (Spatial & Matrix)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">การหมุนรูปทรง ตารางเมทริกซ์ 3x3 และรูปแบบภาพ</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 font-bold flex items-center justify-center text-sm">03</span>
+                        <div>
+                            <h3 class="font-medium text-slate-200 text-sm">ตรรกะและการให้เหตุผล (Logical Reasoning)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">การอนุมานเชิงตรรกะ เงื่อนไข และการตัดตัวเลือก</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold flex items-center justify-center text-sm">04</span>
+                        <div>
+                            <h3 class="font-medium text-slate-200 text-sm">คณิตศาสตร์เชิงวิเคราะห์ (Quantitative)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">การแก้โจทย์ปัญหาเชิงปริมาณและความน่าจะเป็น</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules Note -->
+                <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-xs text-slate-400 space-y-1">
+                        <p>• คุณสามารถกด <span class="text-slate-200 font-medium">ข้าม</span> หรือ <span class="text-slate-200 font-medium">ย้อนกลับ</span> เพื่อทบทวนคำตอบได้ตลอดเวลา</p>
+                        <p>• เมื่อหมดเวลา ระบบจะส่งคำตอบที่ทำไว้โดยอัตโนมัติ</p>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
+                        <span>เริ่มทำแบบทดสอบ</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. QUIZ SCREEN ==================== -->
+        <section id="quiz-screen" class="hidden space-y-6">
+            <!-- Progress & Question Navigator Header -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-amber-400/15 text-amber-400 font-bold text-sm border border-amber-400/30">
+                            ข้อที่ 1 / 15
+                        </span>
+                        <span id="q-category-badge" class="px-3 py-1 rounded-lg bg-sky-500/10 text-sky-400 font-medium text-xs sm:text-sm border border-sky-500/20">
+                            อนุกรมตัวเลข
+                        </span>
+                    </div>
+                    <span id="answered-count-text" class="text-xs text-slate-400 font-medium">ตอบแล้ว 0 จาก 15 ข้อ</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-300 rounded-full" style="width: 6.66%"></div>
+                </div>
+
+                <!-- Quick Jump Dots -->
+                <div id="question-dots" class="flex flex-wrap gap-1.5 pt-1">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Question Content Card -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+                <!-- Question Text -->
+                <div class="space-y-3">
+                    <h2 id="question-text" class="text-lg sm:text-xl font-semibold text-white leading-relaxed">
+                        <!-- Question text injected here -->
+                    </h2>
+                    <p id="question-subtext" class="text-sm text-slate-400 hidden"></p>
+                </div>
+
+                <!-- Visual / SVG Container (For Spatial & Pattern Questions) -->
+                <div id="question-visual" class="hidden py-2 flex justify-center items-center">
+                    <!-- SVG Matrix / Shapes injected here -->
+                </div>
+
+                <!-- Options Grid -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- Navigation Footer Controls -->
+            <div class="flex items-center justify-between gap-3 pt-2">
+                <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-700 transition flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>ย้อนกลับ</span>
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <button id="skip-btn" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 font-medium text-sm border border-slate-700/70 transition cursor-pointer">
+                        ข้ามข้อนี้
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 transition flex items-center gap-2 cursor-pointer">
+                        <span>ข้อถัดไป</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button id="submit-btn" onclick="confirmSubmitModal()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>ส่งคำตอบทั้งหมด</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULT SCREEN ==================== -->
+        <section id="result-screen" class="hidden space-y-8">
+            <!-- Top IQ Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden border-amber-400/30">
+                <div class="absolute inset-0 bg-gradient-to-b from-amber-400/5 via-transparent to-sky-400/5 pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-4 max-w-2xl mx-auto">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+                        ผลการประเมินศักยภาพทางปัญญา
+                    </span>
+                    
+                    <div class="py-2">
+                        <p class="text-sm text-slate-400 font-medium">คะแนน IQ โดยประมาณของคุณคือ</p>
+                        <div class="flex items-baseline justify-center gap-2 mt-1">
+                            <span id="final-iq-score" class="text-6xl sm:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-sky-400 font-mono">
+                                125
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="iq-tier-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 font-semibold text-base">
+                        <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+                        <span id="iq-tier-title">ฉลาดกว่าเกณฑ์เฉลี่ย (Superior Intelligence)</span>
+                    </div>
+
+                    <p id="iq-tier-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed pt-2">
+                        <!-- Description injected via JS -->
+                    </p>
+
+                    <!-- Quick Stats Row -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <p class="text-xs text-slate-400">ตอบถูก</p>
+                            <p id="stat-correct" class="text-lg font-bold text-emerald-400 mt-0.5">12 / 15</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <p class="text-xs text-slate-400">เปอร์เซ็นไทล์</p>
+                            <p id="stat-percentile" class="text-lg font-bold text-sky-400 mt-0.5">Top 5%</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <p class="text-xs text-slate-400">เวลาที่ใช้</p>
+                            <p id="stat-time" class="text-lg font-bold text-amber-400 mt-0.5">08:42</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid: Bell Curve & Category Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Bell Curve Distribution Card -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-semibold text-white text-base flex items-center gap-2">
+                                <i data-lucide="activity" class="w-5 h-5 text-amber-400"></i>
+                                การกระจายตัวของ IQ (Bell Curve)
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">เปรียบเทียบคะแนนของคุณกับประชากรทั่วไป (ค่าเฉลี่ย = 100)</p>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2">
+                        <svg id="bell-curve-svg" viewBox="0 0 420 210" class="w-full h-auto overflow-visible">
+                            <!-- Bell curve rendered dynamically via JS -->
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 4 Categories Breakdown Card -->
+                <div class="glass-card rounded-2xl p-6 space-y-5">
+                    <div>
+                        <h3 class="font-semibold text-white text-base flex items-center gap-2">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-sky-400"></i>
+                            วิเคราะห์จุดแข็งรายหมวดหมู่
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">ความแม่นยำในทักษะทางปัญญาทั้ง 4 ด้าน</p>
+                    </div>
+
+                    <div id="category-bars-container" class="space-y-4 pt-1">
+                        <!-- Category progress bars injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Solutions Accordion / Review Section -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="book-open-check" class="w-5 h-5 text-amber-400"></i>
+                            เฉลยละเอียดและวิธีคิดทั้ง 15 ข้อ
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">คลิกที่แต่ละข้อเพื่อดูคำตอบของคุณ เฉลยที่ถูกต้อง และหลักการวิเคราะห์</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="filterSolutions('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">ทั้งหมด</button>
+                        <button onclick="filterSolutions('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:text-white cursor-pointer">เฉพาะข้อที่ผิด</button>
+                    </div>
+                </div>
+
+                <div id="solutions-list" class="space-y-3">
+                    <!-- Solutions items injected via JS -->
+                </div>
+            </div>
+
+            <!-- Retake Test Action -->
+            <div class="flex justify-center pt-2 pb-6">
+                <button onclick="resetQuiz()" class="px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-600 shadow-lg transition flex items-center gap-2.5 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5 text-amber-400"></i>
+                    <span>ทำแบบทดสอบใหม่อีกครั้ง</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal (No native confirm/alert) -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5 border-slate-700 shadow-2xl animate-fade-in">
+            <div class="flex items-center gap-3 text-amber-400">
+                <div class="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/20">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">ยืนยันการส่งคำตอบ?</h3>
+            </div>
+            <p id="modal-summary-text" class="text-sm text-slate-300 leading-relaxed">
+                คุณตอบคำถามไปแล้ว 15 จาก 15 ข้อ ต้องการส่งคำตอบเพื่อคำนวณคะแนน IQ ทันทีหรือไม่?
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition cursor-pointer">
+                    กลับไปตรวจสอบ
+                </button>
+                <button onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-sm font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer">
+                    ยืนยันและดูผลลัพธ์
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>CogniMetrics TH — แบบทดสอบวัดระดับเชาวน์ปัญญาเชิงวิเคราะห์ (เพื่อการประเมินศักยภาพส่วนบุคคล)</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Question Bank -->
+    <script>
+        // ==================== SVG HELPER GENERATORS FOR SPATIAL QUESTIONS ====================
+        
+        // Q2: Rotation & Shape Progression SVG
+        function getQ2SVG() {
+            return `
+            <div class="bg-slate-900/80 p-4 sm:p-6 rounded-2xl border border-slate-800 w-full max-w-xl">
+                <svg viewBox="0 0 460 110" class="w-full h-auto">
+                    <!-- Box 1: Arrow Up, 1 Dot -->
+                    <rect x="10" y="10" width="90" height="90" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    <path d="M55 30 L55 75 M42 43 L55 30 L68 43" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="28" cy="28" r="4.5" fill="#FBBF24"/>
+
+                    <!-- Arrow separator -->
+                    <path d="M107 55 L118 55" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Box 2: Arrow Right (90 deg CW), 2 Dots -->
+                    <rect x="125" y="10" width="90" height="90" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    <path d="M148 55 L193 55 M180 42 L193 55 L180 68" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="143" cy="28" r="4.5" fill="#FBBF24"/>
+                    <circle cx="197" cy="28" r="4.5" fill="#FBBF24"/>
+
+                    <!-- Arrow separator -->
+                    <path d="M222 55 L233 55" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Box 3: Arrow Down (180 deg CW), 3 Dots -->
+                    <rect x="240" y="10" width="90" height="90" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    <path d="M285 32 L285 77 M272 64 L285 77 L298 64" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="258" cy="28" r="4.5" fill="#FBBF24"/>
+                    <circle cx="312" cy="28" r="4.5" fill="#FBBF24"/>
+                    <circle cx="312" cy="82" r="4.5" fill="#FBBF24"/>
+
+                    <!-- Arrow separator -->
+                    <path d="M337 55 L348 55" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Box 4: Question Mark -->
+                    <rect x="355" y="10" width="90" height="90" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 4"/>
+                    <text x="400" y="67" text-anchor="middle" fill="#FBBF24" font-size="34" font-weight="bold" font-family="Inter, sans-serif">?</text>
+                </svg>
+            </div>`;
+        }
+
+        // Q6: 3x3 Matrix (XOR / Overlay Logic)
+        function getQ6SVG() {
+            // Helper to draw a cell with specific line segments: top, right, bottom, left, diag1, diag2
+            const drawCell = (x, y, lines, isTarget = false) => {
+                let svg = `<rect x="${x}" y="${y}" width="84" height="84" rx="10" fill="${isTarget ? '#0F172A' : '#1E293B'}" stroke="${isTarget ? '#FBBF24' : '#334155'}" stroke-width="2" ${isTarget ? 'stroke-dasharray="5 4"' : ''}/>`;
+                if (isTarget) {
+                    svg += `<text x="${x+42}" y="${y+53}" text-anchor="middle" fill="#FBBF24" font-size="32" font-weight="bold">?</text>`;
+                    return svg;
+                }
+                const cx = x + 42, cy = y + 42, r = 24;
+                if (lines.includes('N')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r}" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>`;
+                if (lines.includes('S')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+r}" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>`;
+                if (lines.includes('E')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>`;
+                if (lines.includes('W')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx-r}" y2="${cy}" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>`;
+                if (lines.includes('NE')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx+18}" y2="${cy-18}" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>`;
+                if (lines.includes('SW')) svg += `<line x1="${cx}" y1="${cy}" x2="${cx-18}" y2="${cy+18}" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>`;
+                svg += `<circle cx="${cx}" cy="${cy}" r="4" fill="#F8FAFC"/>`;
+                return svg;
+            };
+
+            return `
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 w-full max-w-xs sm:max-w-sm">
+                <svg viewBox="0 0 282 282" class="w-full h-auto">
+                    <!-- Row 1: [N, E] + [S, E] => XOR => [N, S] -->
+                    ${drawCell(6, 6, ['N', 'E'])}
+                    ${drawCell(99, 6, ['S', 'E'])}
+                    ${drawCell(192, 6, ['N', 'S'])}
+
+                    <!-- Row 2: [W, NE] + [E, NE] => XOR => [W, E] -->
+                    ${drawCell(6, 99, ['W', 'NE'])}
+                    ${drawCell(99, 99, ['E', 'NE'])}
+                    ${drawCell(192, 99, ['W', 'E'])}
+
+                    <!-- Row 3: [N, SW, E] + [N, S, E] => XOR => [SW, S] -->
+                    ${drawCell(6, 192, ['N', 'SW', 'E'])}
+                    ${drawCell(99, 192, ['N', 'S', 'E'])}
+                    ${drawCell(192, 192, [], true)}
+                </svg>
+            </div>`;
+        }
+
+        // Q10: 3D Cube Net Folding SVG
+        function getQ10SVG() {
+            return `
+            <div class="bg-slate-900/80 p-4 sm:p-5 rounded-2xl border border-slate-800 w-full max-w-sm">
+                <svg viewBox="0 0 300 220" class="w-full h-auto">
+                    <!-- Cross Net of a Cube -->
+                    <!-- Top Face (Square) -->
+                    <rect x="115" y="10" width="55" height="55" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <rect x="131" y="26" width="23" height="23" fill="none" stroke="#38BDF8" stroke-width="3"/>
+
+                    <!-- Middle Row: Left (Circle), Center (Star/Plus), Right (Triangle) -->
+                    <rect x="60" y="65" width="55" height="55" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <circle cx="87.5" cy="92.5" r="12" fill="none" stroke="#FBBF24" stroke-width="3"/>
+
+                    <rect x="115" y="65" width="55" height="55" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <path d="M142.5 79 V106 M129 92.5 H156" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <rect x="170" y="65" width="55" height="55" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <polygon points="197.5,79 211,104 184,104" fill="none" stroke="#34D399" stroke-width="3"/>
+
+                    <!-- Bottom Face (Diamond) -->
+                    <rect x="115" y="120" width="55" height="55" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <polygon points="142.5,134 156,147.5 142.5,161 129,147.5" fill="#A78BFA"/>
+
+                    <!-- Lowest Face (Filled Dot) -->
+                    <rect x="115" y="175" width="55" height="38" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                    <circle cx="142.5" cy="194" r="7" fill="#F43F5E"/>
+                </svg>
+            </div>`;
+        }
+
+        // Q14: 3x3 Matrix Shape & Shading Progression
+        function getQ14SVG() {
+            const drawShape = (cx, cy, sides, fillType) => {
+                const fill = fillType === 'solid' ? '#38BDF8' : (fillType === 'gold' ? '#FBBF24' : 'none');
+                const stroke = fillType === 'gold' ? '#FBBF24' : '#38BDF8';
+                if (sides === 0) {
+                    return `<circle cx="${cx}" cy="${cy}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+                } else if (sides === 3) {
+                    return `<polygon points="${cx},${cy-20} ${cx+19},${cy+15} ${cx-19},${cy+15}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+                } else {
+                    return `<rect x="${cx-17}" y="${cy-17}" width="34" height="34" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+                }
+            };
+
+            return `
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 w-full max-w-xs sm:max-w-sm">
+                <svg viewBox="0 0 282 282" class="w-full h-auto">
+                    <!-- Grid Cells -->
+                    <!-- Row 1: Circle(outline), Triangle(solid), Square(gold) -->
+                    <rect x="6" y="6" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(48, 48, 0, 'outline')}
+
+                    <rect x="99" y="6" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(141, 48, 3, 'solid')}
+
+                    <rect x="192" y="6" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(234, 48, 4, 'gold')}
+
+                    <!-- Row 2: Triangle(gold), Square(outline), Circle(solid) -->
+                    <rect x="6" y="99" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(48, 141, 3, 'gold')}
+
+                    <rect x="99" y="99" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(141, 141, 4, 'outline')}
+
+                    <rect x="192" y="99" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(234, 141, 0, 'solid')}
+
+                    <!-- Row 3: Square(solid), Circle(gold), ? -->
+                    <rect x="6" y="192" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(48, 234, 4, 'solid')}
+
+                    <rect x="99" y="192" width="84" height="84" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                    ${drawShape(141, 234, 0, 'gold')}
+
+                    <rect x="192" y="192" width="84" height="84" rx="10" fill="#0F172A" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4"/>
+                    <text x="234" y="245" text-anchor="middle" fill="#FBBF24" font-size="32" font-weight="bold">?</text>
+                </svg>
+            </div>`;
+        }
+
+        // ==================== 15-QUESTION IQ BANK (4 CATEGORIES) ====================
+        const questions = [
+            {
+                id: 1,
+                category: "อนุกรมตัวเลข",
+                categoryKey: "sequence",
+                difficulty: 1,
+                text: "จงหาตัวเลขถัดไปในอนุกรม:  3,  7,  15,  31,  63,  ?",
+                options: ["95", "115", "127", "129"],
+                correctIndex: 2,
+                explanation: "รูปแบบคือการคูณ 2 แล้วบวก 1 ในแต่ละขั้น: (3×2)+1 = 7, (7×2)+1 = 15, (15×2)+1 = 31, (31×2)+1 = 63 ดังนั้นตัวถัดไปคือ (63×2)+1 = 127"
+            },
+            {
+                id: 2,
+                category: "มิติสัมพันธ์และเรขาคณิต",
+                categoryKey: "spatial",
+                difficulty: 1,
+                text: "พิจารณาการเปลี่ยนแปลงของลูกศรและจุดสีทองในภาพ ภาพที่ 4 ควรมีลักษณะอย่างไร?",
+                visualHTML: getQ2SVG(),
+                options: [
+                    "ลูกศรชี้ไปทางซ้าย และมีจุดสีทอง 4 จุดครบทุกมุม",
+                    "ลูกศรชี้ขึ้นด้านบน และมีจุดสีทอง 4 จุดครบทุกมุม",
+                    "ลูกศรชี้ไปทางซ้าย และมีจุดสีทอง 2 จุด",
+                    "ลูกศรชี้ลงด้านล่าง และมีจุดสีทอง 4 จุด"
+                ],
+                correctIndex: 0,
+                explanation: "ลูกศรหมุนตามเข็มนาฬิกาครั้งละ 90 องศา (ขึ้น → ขวา → ล่าง → ซ้าย) และจำนวนจุดสีทองเพิ่มขึ้นทีละ 1 จุดตามมุม (1 → 2 → 3 → 4 จุด)"
+            },
+            {
+                id: 3,
+                category: "ตรรกะและการให้เหตุผล",
+                categoryKey: "logic",
+                difficulty: 1,
+                text: "หาก 'นักวิจัยทุกคนเป็นคนช่างสังเกต' และ 'คนช่างสังเกตบางคนเป็นนักเขียน' ข้อสรุปใดถูกต้องแน่นอนที่สุด?",
+                options: [
+                    "นักวิจัยทุกคนเป็นนักเขียน",
+                    "นักเขียนบางคนเป็นนักวิจัย",
+                    "ไม่มีนักวิจัยคนใดเป็นนักเขียน",
+                    "ไม่สามารถสรุปได้ว่ามีนักวิจัยที่เป็นนักเขียนหรือไม่"
+                ],
+                correctIndex: 3,
+                explanation: "ตามหลักตรรกศาสตร์ กลุ่มของ 'นักวิจัย' เป็นสับเซตของ 'คนช่างสังเกต' แต่กลุ่มของ 'นักเขียน' อาจซ้อนทับกับคนช่างสังเกตในส่วนที่ไม่ใช่นักวิจัยก็ได้ จึงไม่สามารถสรุปความสัมพันธ์โดยตรงระหว่างนักวิจัยและนักเขียนได้"
+            },
+            {
+                id: 4,
+                category: "คณิตศาสตร์เชิงวิเคราะห์",
+                categoryKey: "quant",
+                difficulty: 1,
+                text: "เครื่องจักร 5 เครื่อง ใช้เวลา 5 นาที ในการผลิตชิ้นส่วน 5 ชิ้น หากใช้เครื่องจักร 100 เครื่อง จะใช้เวลากี่นาทีในการผลิตชิ้นส่วน 100 ชิ้น?",
+                options: ["100 นาที", "20 นาที", "5 นาที", "1 นาที"],
+                correctIndex: 2,
+                explanation: "เครื่องจักร 5 เครื่อง ผลิตได้ 5 ชิ้น ใน 5 นาที แสดงว่าเครื่องจักร 1 เครื่อง ผลิตได้ 1 ชิ้น ในเวลา 5 นาที ดังนั้นเมื่อเดินเครื่องพร้อมกัน 100 เครื่อง ก็จะใช้เวลา 5 นาทีเท่าเดิมในการได้งาน 100 ชิ้น"
+            },
+            {
+                id: 5,
+                category: "อนุกรมตัวเลข",
+                categoryKey: "sequence",
+                difficulty: 2,
+                text: "จงหาตัวเลขที่หายไปในชุดอนุกรม:  2,  6,  12,  20,  30,  ?,  56",
+                options: ["38", "40", "42", "44"],
+                correctIndex: 2,
+                explanation: "ผลต่างระหว่างพจน์เพิ่มขึ้นทีละ 2 (+4, +6, +8, +10, +12, +14) หรือคิดจากสูตร n×(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=42, 7×8=56"
+            },
+            {
+                id: 6,
+                category: "มิติสัมพันธ์และเรขาคณิต",
+                categoryKey: "spatial",
+                difficulty: 2,
+                text: "จากตารางเมทริกซ์ 3×3 ด้านล่าง สัญลักษณ์ในช่อง '?' ควรประกอบด้วยเส้นใดบ้าง? (สังเกตความสัมพันธ์ในแนวนอน)",
+                visualHTML: getQ6SVG(),
+                options: [
+                    "เส้นชี้ลงด้านล่าง (สีฟ้า) และเส้นเฉียงซ้ายล่าง (สีทอง)",
+                    "เส้นชี้ขึ้นด้านบน (สีฟ้า) และเส้นชี้ไปทางขวา (สีฟ้า)",
+                    "เส้นชี้ลงด้านล่าง (สีฟ้า) เพียงเส้นเดียว",
+                    "เส้นเฉียงซ้ายล่าง (สีทอง) และเส้นชี้ไปทางขวา (สีฟ้า)"
+                ],
+                correctIndex: 0,
+                explanation: "กฎของตารางนี้คือ 'การหักล้างเส้นที่ซ้ำกัน (XOR)' ในแนวนอน: เส้นที่ปรากฏทั้งในช่องที่ 1 และ 2 จะหายไป เหลือเฉพาะเส้นที่ไม่ซ้ำกัน ในแถวที่ 3 ช่องแรกมี (บน, ขวา, เฉียงซ้ายล่าง) ช่องสองมี (บน, ขวา, ล่าง) เมื่อตัดเส้นที่ซ้ำ (บน, ขวา) ออก จะเหลือ 'เส้นชี้ลงล่าง' และ 'เส้นเฉียงซ้ายล่าง'"
+            },
+            {
+                id: 7,
+                category: "ตรรกะและการให้เหตุผล",
+                categoryKey: "logic",
+                difficulty: 2,
+                text: "มีกล่องทึบ 3 ใบ: ใบที่ 1 เขียนว่า 'แอปเปิ้ล', ใบที่ 2 เขียนว่า 'ส้ม', ใบที่ 3 เขียนว่า 'แอปเปิ้ลและส้ม' โดยป้ายทุกใบติดผิดทั้งหมด! คุณสามารถหยิบผลไม้ดูได้เพียง 1 ลูกจากกล่องใดก็ได้ 1 ใบ เพื่อระบุป้ายที่ถูกต้องทั้งหมด คุณควรเลือกหยิบจากกล่องใด?",
+                options: [
+                    "กล่องที่ติดป้าย 'แอปเปิ้ล'",
+                    "กล่องที่ติดป้าย 'ส้ม'",
+                    "กล่องที่ติดป้าย 'แอปเปิ้ลและส้ม'",
+                    "ไม่ว่าจะหยิบกล่องไหนก็ไม่สามารถระบุได้ครบ"
+                ],
+                correctIndex: 2,
+                explanation: "ต้องหยิบจากกล่อง 'แอปเปิ้ลและส้ม' เพราะป้ายทุกใบติดผิด กล่องนี้จึงไม่มีทางเป็นผลไม้รวมแน่นอน หากหยิบได้ 'แอปเปิ้ล' แสดงว่ากล่องนี้คือแอปเปิ้ลล้วน ทำให้กล่องที่ติดป้าย 'ส้ม' (ซึ่งติดผิด) ต้องเป็น 'แอปเปิ้ลและส้ม' และกล่องที่เหลือคือ 'ส้ม' ทันที"
+            },
+            {
+                id: 8,
+                category: "คณิตศาสตร์เชิงวิเคราะห์",
+                categoryKey: "quant",
+                difficulty: 2,
+                text: "ในงานประชุมแห่งหนึ่ง มีผู้เข้าร่วม 10 คน ทุกคนต่างจับมือทักทายซึ่งกันและกันคนละ 1 ครั้ง จะมีการจับมือเกิดขึ้นทั้งหมดกี่ครั้ง?",
+                options: ["45 ครั้ง", "50 ครั้ง", "90 ครั้ง", "100 ครั้ง"],
+                correctIndex: 0,
+                explanation: "ใช้สูตรการจัดหมู่ n(n-1)/2 = 10 × 9 / 2 = 45 ครั้ง (แต่ละคนจับมือกับอีก 9 คน แต่การจับมือ 1 ครั้งนับรวม 2 คน จึงต้องหารด้วย 2)"
+            },
+            {
+                id: 9,
+                category: "อนุกรมตัวเลข",
+                categoryKey: "sequence",
+                difficulty: 2,
+                text: "จงหาตัวเลขถัดไปในอนุกรม:  1,  4,  9,  16,  25,  36,  49,  ?  (สังเกตความสัมพันธ์เชิงตำแหน่ง)",
+                subtext: "คำใบ้: พิจารณาชุดตัวเลขกำลังสองสมบูรณ์ตามลำดับ",
+                options: ["56", "60", "64", "81"],
+                correctIndex: 2,
+                explanation: "ชุดตัวเลขนี้คือจำนวนกำลังสองสมบูรณ์เรียงตามลำดับ: 1², 2², 3², 4², 5², 6², 7² ดังนั้นตัวถัดไปคือ 8² = 64"
+            },
+            {
+                id: 10,
+                category: "มิติสัมพันธ์และเรขาคณิต",
+                categoryKey: "spatial",
+                difficulty: 3,
+                text: "เมื่อพับแผ่นคลี่ลูกบาศก์ดังภาพให้กลายเป็นลูกบาศก์ 3 มิติ สัญลักษณ์ใดจะอยู่ 'ตรงข้าม' กับสัญลักษณ์วงกลมสีทอง?",
+                visualHTML: getQ10SVG(),
+                options: [
+                    "รูปสี่เหลี่ยมจัตุรัส (สีฟ้า)",
+                    "รูปสามเหลี่ยม (สีเขียว)",
+                    "รูปข้าวหลามตัด (สีม่วง)",
+                    "จุดทึบ (สีแดง)"
+                ],
+                correctIndex: 1,
+                explanation: "ในแผ่นคลี่รูปกากบาท หน้าด้านซ้ายสุด (วงกลมสีทอง) และหน้าด้านขวาสุด (สามเหลี่ยมสีเขียว) เมื่อพับขึ้นตั้งฉากกับฐานตรงกลาง (เครื่องหมายบวก) จะหันหน้าเข้าหากันพอดี จึงอยู่ตรงข้ามกัน"
+            },
+            {
+                id: 11,
+                category: "ตรรกะและการให้เหตุผล",
+                categoryKey: "logic",
+                difficulty: 3,
+                text: "ผู้ต้องสงสัย 4 คนให้การดังนี้ (มีเพียง 1 คนเท่านั้นที่พูดความจริง):\n• ก: 'ข เป็นคนขโมย'\n• ข: 'ง เป็นคนขโมย'\n• ค: 'ฉันไม่ได้ขโมย'\n• ง: 'ข โกหก'\nใครคือขโมยตัวจริง?",
+                options: ["นาย ก", "นาย ข", "นาย ค", "นาย ง"],
+                correctIndex: 2,
+                explanation: "สังเกตคำพูดของ ข ('ง เป็นขโมย') และ ง ('ข โกหก') ทั้งสองขัดแย้งกันเอง แสดงว่าความจริง 1 ข้อต้องอยู่ในกลุ่มของ ข หรือ ง เท่านั้น ทำให้คำพูดของ ก และ ค เป็นเท็จแน่นอน เมื่อ ค พูดว่า 'ฉันไม่ได้ขโมย' เป็นเท็จ แปลว่า ค คือขโมยตัวจริง!"
+            },
+            {
+                id: 12,
+                category: "คณิตศาสตร์เชิงวิเคราะห์",
+                categoryKey: "quant",
+                difficulty: 3,
+                text: "ไม้เบสบอลและลูกบอลราคารวมกัน 110 บาท โดยไม้เบสบอลแพงกว่าลูกบอลอยู่ 100 บาท อยากทราบว่าลูกบอลราคาเท่าไหร่?",
+                options: ["10 บาท", "5 บาท", "15 บาท", "1 บาท"],
+                correctIndex: 1,
+                explanation: "ให้ลูกบอลราคา x บาท ไม้เบสบอลจะราคา x + 100 บาท ตั้งสมการ: x + (x + 100) = 110 → 2x = 10 → x = 5 บาท (ไม้เบสบอลราคา 105 บาท ซึ่งแพงกว่า 5 บาทอยู่ 100 บาทพอดี)"
+            },
+            {
+                id: 13,
+                category: "อนุกรมตัวเลข",
+                categoryKey: "sequence",
+                difficulty: 3,
+                text: "จงหาตัวเลขถัดไปในอนุกรมซับซ้อน:  4,  5,  8,  17,  44,  ?",
+                options: ["89", "115", "125", "132"],
+                correctIndex: 2,
+                explanation: "ผลต่างระหว่างพจน์เพิ่มขึ้นเป็น 3 เท่าในแต่ละขั้น: 4 (+1)→ 5 (+3)→ 8 (+9)→ 17 (+27)→ 44 ดังนั้นขั้นถัดไปต้องบวกเพิ่ม 27×3 = 81 จะได้ 44 + 81 = 125"
+            },
+            {
+                id: 14,
+                category: "มิติสัมพันธ์และเรขาคณิต",
+                categoryKey: "spatial",
+                difficulty: 3,
+                text: "จงหารูปทรงและสีที่หายไปในช่อง '?' ของตารางเมทริกซ์ 3×3 ด้านล่าง",
+                visualHTML: getQ14SVG(),
+                options: [
+                    "รูปสามเหลี่ยม เส้นขอบสีฟ้าโปร่ง (ไม่มีสีทึบด้านใน)",
+                    "รูปสามเหลี่ยม สีฟ้าทึบ",
+                    "รูปสี่เหลี่ยม สีทองทึบ",
+                    "รูปวงกลม เส้นขอบสีฟ้าโปร่ง"
+                ],
+                correctIndex: 0,
+                explanation: "ในแต่ละแถวและแต่ละคอลัมน์ต้องมีรูปทรงครบทั้ง 3 แบบ (วงกลม, สามเหลี่ยม, สี่เหลี่ยม) และมีรูปแบบการลงสีครบ 3 แบบ (ขอบฟ้าโปร่ง, ฟ้าทึบ, ทองทึบ) ในแถวที่ 3 มีสี่เหลี่ยม(ฟ้าทึบ) และวงกลม(ทองทึบ) แล้ว ช่องสุดท้ายจึงต้องเป็น 'สามเหลี่ยม ขอบฟ้าโปร่ง'"
+            },
+            {
+                id: 15,
+                category: "คณิตศาสตร์เชิงวิเคราะห์",
+                categoryKey: "quant",
+                difficulty: 3,
+                text: "ใบบัวในสระน้ำขยายขนาดเพิ่มขึ้นเป็น 2 เท่าทุกๆ 1 วัน หากใช้เวลา 48 วันในการขยายตัวจนเต็มสระพอดี อยากทราบว่าต้องใช้เวลากี่วันใบบัวจึงจะปกคลุมพื้นที่ได้ 'ครึ่งสระ'?",
+                options: ["24 วัน", "36 วัน", "47 วัน", "46 วัน"],
+                correctIndex: 2,
+                explanation: "เนื่องจากใบบัวขยายขนาดเป็น 2 เท่าทุกวัน หากวันที่ 48 ใบบัวเต็มสระ (100%) แสดงว่า 1 วันก่อนหน้านั้น (วันที่ 47) ใบบัวจะมีขนาดเป็นครึ่งหนึ่งของวันที่ 48 ซึ่งก็คือครึ่งสระ (50%) พอดี"
+            }
+        ];
+
+        // ==================== STATE MANAGEMENT ====================
+        let currentQuestionIdx = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        const TOTAL_TIME_SECONDS = 15 * 60; // 15 minutes
+        let timeRemaining = TOTAL_TIME_SECONDS;
+
+        // Initialize Lucide icons on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        // ==================== QUIZ FLOW FUNCTIONS ====================
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeRemaining = TOTAL_TIME_SECONDS;
+
+            // Toggle Screens
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.remove('hidden');
+
+            renderQuestionDots();
+            renderQuestion(0);
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerUI();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const display = document.getElementById('timer-display');
+            display.textContent = formatted;
+
+            // Change color warning when < 2 minutes
+            if (timeRemaining <= 120) {
+                display.classList.remove('text-amber-400');
+                display.classList.add('text-rose-400');
+            } else {
+                display.classList.add('text-amber-400');
+                display.classList.remove('text-rose-400');
+            }
+        }
+
+        function renderQuestionDots() {
+            const dotsContainer = document.getElementById('question-dots');
+            dotsContainer.innerHTML = questions.map((q, idx) => {
+                const isAnswered = userAnswers[idx] !== null;
+                const isCurrent = idx === currentQuestionIdx;
+                let baseClass = "w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer border ";
+                
+                if (isCurrent) {
+                    baseClass += "bg-amber-400 text-slate-950 border-amber-300 scale-110 shadow-md shadow-amber-400/20";
+                } else if (isAnswered) {
+                    baseClass += "bg-sky-500/20 text-sky-300 border-sky-500/40 hover:bg-sky-500/30";
+                } else {
+                    baseClass += "bg-slate-800/70 text-slate-400 border-slate-700/70 hover:bg-slate-700";
+                }
+                return `<button onclick="renderQuestion(${idx})" class="${baseClass}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderQuestion(index) {
+            currentQuestionIdx = index;
+            const q = questions[index];
+
+            // Update Header Info
+            document.getElementById('q-number-badge').textContent = `ข้อที่ ${index + 1} / ${questions.length}`;
+            document.getElementById('q-category-badge').textContent = q.category;
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count-text').textContent = `ตอบแล้ว ${answeredCount} จาก ${questions.length} ข้อ`;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+
+            // Update Question Text
+            document.getElementById('question-text').textContent = q.text;
+            const subtextEl = document.getElementById('question-subtext');
+            if (q.subtext) {
+                subtextEl.textContent = q.subtext;
+                subtextEl.classList.remove('hidden');
+            } else {
+                subtextEl.classList.add('hidden');
+            }
+
+            // Update Visual SVG if present
+            const visualEl = document.getElementById('question-visual');
+            if (q.visualHTML) {
+                visualEl.innerHTML = q.visualHTML;
+                visualEl.classList.remove('hidden');
+            } else {
+                visualEl.innerHTML = '';
+                visualEl.classList.add('hidden');
+            }
+
+            // Render Options
+            const letters = ['ก', 'ข', 'ค', 'ง'];
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = q.options.map((opt, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                return `
+                <button onclick="selectOption(${optIdx})" class="option-btn text-left p-4 sm:p-5 rounded-xl border ${isSelected ? 'selected' : 'border-slate-700/80 bg-slate-900/60'} flex items-center gap-3.5 cursor-pointer group">
+                    <span class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-sm transition ${isSelected ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 group-hover:bg-sky-500/20 group-hover:text-sky-300'}">
+                        ${letters[optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium ${isSelected ? 'text-white' : 'text-slate-200'} leading-snug">
+                        ${opt}
+                    </span>
+                </button>`;
+            }).join('');
+
+            // Update Navigation Buttons
+            document.getElementById('prev-btn').disabled = index === 0;
+            const isLast = index === questions.length - 1;
+            
+            if (isLast) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('skip-btn').classList.add('hidden');
+                document.getElementById('submit-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('skip-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').classList.add('hidden');
+            }
+
+            renderQuestionDots();
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQuestionIdx] = optIdx;
+            renderQuestion(currentQuestionIdx);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                renderQuestion(currentQuestionIdx - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx < questions.length - 1) {
+                renderQuestion(currentQuestionIdx + 1);
+            }
+        }
+
+        function confirmSubmitModal() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const unanswered = questions.length - answeredCount;
+            const msgEl = document.getElementById('modal-summary-text');
+            
+            if (unanswered > 0) {
+                msgEl.innerHTML = `คุณตอบคำถามไปแล้ว <span class="text-amber-400 font-bold">${answeredCount}</span> จาก ${questions.length} ข้อ (ยังไม่ได้ตอบ <span class="text-rose-400 font-bold">${unanswered} ข้อ</span>) ต้องการส่งคำตอบเพื่อประมวลผลเลยหรือไม่?`;
+            } else {
+                msgEl.innerHTML = `คุณตอบคำถามครบทั้ง <span class="text-emerald-400 font-bold">15 ข้อ</span> เรียบร้อยแล้ว ต้องการส่งคำตอบเพื่อคำนวณคะแนน IQ ทันทีหรือไม่?`;
+            }
+            document.getElementById('submit-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submit-modal').classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== SCORING, ANALYTICS & RESULT RENDERING ====================
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            closeSubmitModal();
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-timer-box').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            // Calculate Weighted Score & Category Breakdown
+            let rawCorrect = 0;
+            let weightedPoints = 0;
+            let maxWeightedPoints = 0;
+
+            const catStats = {
+                sequence: { name: "อนุกรมตัวเลข", correct: 0, total: 0, color: "bg-sky-400" },
+                spatial: { name: "มิติสัมพันธ์และเรขาคณิต", correct: 0, total: 0, color: "bg-amber-400" },
+                logic: { name: "ตรรกะและการให้เหตุผล", correct: 0, total: 0, color: "bg-purple-400" },
+                quant: { name: "คณิตศาสตร์เชิงวิเคราะห์", correct: 0, total: 0, color: "bg-emerald-400" }
+            };
+
+            questions.forEach((q, idx) => {
+                catStats[q.categoryKey].total++;
+                maxWeightedPoints += q.difficulty;
+
+                if (userAnswers[idx] === q.correctIndex) {
+                    rawCorrect++;
+                    weightedPoints += q.difficulty;
+                    catStats[q.categoryKey].correct++;
+                }
+            });
+
+            // Map score to realistic IQ Scale (85 to 148)
+            // Base 85 + scaled weighted accuracy up to +60 points + small speed bonus if high accuracy
+            const accuracyRatio = weightedPoints / maxWeightedPoints;
+            let estimatedIQ = Math.round(85 + (accuracyRatio * 60));
+            if (rawCorrect === 15 && timeRemaining > 300) {
+                estimatedIQ = 148; // 145+ Genius tier
+            }
+
+            // Determine Tier & Description
+            let tierTitle = "";
+            let tierDesc = "";
+            let percentile = "";
+
+            if (estimatedIQ >= 140) {
+                tierTitle = "อัจฉริยภาพระดับสูงมาก (Genius / Gifted)";
+                tierDesc = "คุณมีศักยภาพในการคิดวิเคราะห์เชิงนามธรรม การมองเห็นรูปแบบที่ซับซ้อน และการแก้ปัญหาเชิงตรรกะในระดับยอดเยี่ยม เทียบเท่ากลุ่มประชากรระดับท็อป 0.5% ของโลก";
+                percentile = "Top 0.5%";
+            } else if (estimatedIQ >= 125) {
+                tierTitle = "ฉลาดกว่าเกณฑ์เฉลี่ยมาก (Superior Intelligence)";
+                tierDesc = "คุณมีความสามารถในการเชื่อมโยงข้อมูล คิดวิเคราะห์อย่างเป็นระบบ และเข้าใจมิติสัมพันธ์ได้อย่างรวดเร็ว เหมาะกับงานที่ต้องใช้การวางแผนกลยุทธ์และการแก้ปัญหาเชิงลึก";
+                percentile = "Top 5%";
+            } else if (estimatedIQ >= 110) {
+                tierTitle = "ฉลาดกว่าเกณฑ์เฉลี่ย (High Average)";
+                tierDesc = "คุณมีทักษะการเรียนรู้และการให้เหตุผลเชิงตรรกะที่ดีเยี่ยม สามารถจับใจความสำคัญและแก้ไขปัญหาเฉพาะหน้าได้อย่างมีประสิทธิภาพสูงกว่าคนทั่วไป";
+                percentile = "Top 20%";
+            } else if (estimatedIQ >= 95) {
+                tierTitle = "ระดับมาตรฐาน (Average Intelligence)";
+                tierDesc = "คุณมีระดับเชาวน์ปัญญาอยู่ในเกณฑ์มาตรฐานสากล มีความสมดุลในการคิดวิเคราะห์และการประยุกต์ใช้เหตุผลในชีวิตประจำวัน";
+                percentile = "Top 50%";
+            } else {
+                tierTitle = "ระดับพื้นฐาน (Developing Potential)";
+                tierDesc = "อาจเกิดจากความเร่งรีบในการทำแบบทดสอบหรือความไม่คุ้นเคยกับรูปแบบโจทย์ การฝึกฝนการคิดเชิงตรรกะและเกมฝึกสมองอย่างสม่ำเสมอจะช่วยยกระดับคะแนนได้อย่างชัดเจน";
+                percentile = "Top 75%";
+            }
+
+            // Update DOM Elements
+            document.getElementById('final-iq-score').textContent = estimatedIQ >= 145 ? "145+" : estimatedIQ;
+            document.getElementById('iq-tier-title').textContent = tierTitle;
+            document.getElementById('iq-tier-desc').textContent = tierDesc;
+            document.getElementById('stat-correct').textContent = `${rawCorrect} / ${questions.length}`;
+            document.getElementById('stat-percentile').textContent = percentile;
+
+            // Calculate Time Used
+            const timeUsed = TOTAL_TIME_SECONDS - timeRemaining;
+            const usedMins = Math.floor(timeUsed / 60);
+            const usedSecs = timeUsed % 60;
+            document.getElementById('stat-time').textContent = `${String(usedMins).padStart(2, '0')}:${String(usedSecs).padStart(2, '0')}`;
+
+            // Render Bell Curve SVG
+            renderBellCurve(estimatedIQ);
+
+            // Render Category Progress Bars
+            renderCategoryBreakdown(catStats);
+
+            // Render Solutions List
+            renderSolutions('all');
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderBellCurve(userIQ) {
+            const svg = document.getElementById('bell-curve-svg');
+            // Normal Distribution parameters: mean = 100, sd = 15
+            // Map IQ range [55, 145] to SVG X [20, 400]
+            const minIQ = 55, maxIQ = 145;
+            const startX = 20, endX = 400, baseY = 175, peakHeight = 135;
+
+            const iqToX = (iq) => {
+                const clamped = Math.max(minIQ, Math.min(maxIQ, iq));
+                return startX + ((clamped - minIQ) / (maxIQ - minIQ)) * (endX - startX);
+            };
+
+            const getNormalY = (iq) => {
+                const z = (iq - 100) / 15;
+                const density = Math.exp(-0.5 * z * z);
+                return baseY - (density * peakHeight);
+            };
+
+            // Generate smooth curve path
+            let pathD = `M ${startX} ${baseY} `;
+            for (let iq = minIQ; iq <= maxIQ; iq += 1) {
+                pathD += `L ${iqToX(iq).toFixed(1)} ${getNormalY(iq).toFixed(1)} `;
+            }
+            pathD += `L ${endX} ${baseY} Z`;
+
+            // User Marker Position
+            const userX = iqToX(userIQ);
+            const userY = getNormalY(userIQ);
+
+            const ticks = [70, 85, 100, 115, 130, 145];
+            const ticksSVG = ticks.map(t => {
+                const tx = iqToX(t);
+                return `
+                    <line x1="${tx}" y1="${baseY}" x2="${tx}" y2="${baseY + 5}" stroke="#64748B" stroke-width="1.5"/>
+                    <text x="${tx}" y="${baseY + 18}" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">${t}</text>
+                `;
+            }).join('');
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="bellGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.45"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Mean Line (100) -->
+                <line x1="${iqToX(100)}" y1="${baseY - peakHeight}" x2="${iqToX(100)}" y2="${baseY}" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
+                
+                <!-- Filled Curve -->
+                <path d="${pathD}" fill="url(#bellGrad)" stroke="#38BDF8" stroke-width="2.5"/>
+                
+                <!-- Base Axis -->
+                <line x1="${startX}" y1="${baseY}" x2="${endX}" y2="${baseY}" stroke="#475569" stroke-width="1.5"/>
+                ${ticksSVG}
+
+                <!-- User Score Marker -->
+                <line x1="${userX}" y1="${userY}" x2="${userX}" y2="${baseY}" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="3 3"/>
+                <circle cx="${userX}" cy="${userY}" r="6" fill="#FBBF24" stroke="#090D16" stroke-width="2"/>
+                
+                <!-- Callout Badge -->
+                <g transform="translate(${Math.min(345, Math.max(45, userX - 38))}, ${Math.max(8, userY - 34)})">
+                    <rect x="0" y="0" width="76" height="24" rx="6" fill="#FBBF24"/>
+                    <text x="38" y="16" text-anchor="middle" fill="#090D16" font-size="11" font-weight="bold" font-family="Prompt, sans-serif">คุณ (${userIQ >= 145 ? '145+' : userIQ})</text>
+                </g>
+            `;
+        }
+
+        function renderCategoryBreakdown(catStats) {
+            const container = document.getElementById('category-bars-container');
+            container.innerHTML = Object.values(catStats).map(cat => {
+                const pct = Math.round((cat.correct / cat.total) * 100);
+                return `
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-medium text-slate-200">${cat.name}</span>
+                        <span class="font-mono text-xs font-semibold text-slate-300">${cat.correct}/${cat.total} ข้อ (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full ${cat.color} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterSolutions(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+            
+            if (mode === 'all') {
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer";
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:text-white cursor-pointer";
+            } else {
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30 cursor-pointer";
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:text-white cursor-pointer";
+            }
+            renderSolutions(mode);
+        }
+
+        function renderSolutions(filterMode) {
+            const container = document.getElementById('solutions-list');
+            const letters = ['ก', 'ข', 'ค', 'ง'];
+
+            const filtered = questions.map((q, idx) => ({ q, idx }))
+                .filter(({ q, idx }) => filterMode === 'all' || userAnswers[idx] !== q.correctIndex);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-8 text-emerald-400 bg-emerald-500/5 rounded-xl border border-emerald-500/20">
+                    <p class="font-semibold">ยอดเยี่ยมมาก! คุณตอบถูกครบทุกข้อ ไม่มีข้อที่ตอบผิดเลย</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ q, idx }) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correctIndex;
+                const userAnsText = userAns !== null ? `${letters[userAns]}. ${q.options[userAns]}` : "ไม่ได้ตอบข้อนี้";
+                const correctAnsText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+                return `
+                <details class="group rounded-xl bg-slate-900/70 border ${isCorrect ? 'border-emerald-500/25' : 'border-rose-500/25'} overflow-hidden">
+                    <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-slate-800/40 transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-xs ${isCorrect ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">
+                                ${idx + 1}
+                            </span>
+                            <div class="truncate">
+                                <span class="text-xs font-medium text-slate-400 block">${q.category}</span>
+                                <p class="text-sm font-medium text-slate-200 truncate">${q.text}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 flex-shrink-0">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold ${isCorrect ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+                                ${isCorrect ? 'ถูกต้อง' : 'ผิด'}
+                            </span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                        </div>
+                    </summary>
+
+                    <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-800/80 space-y-4 text-sm">
+                        <p class="text-slate-200 leading-relaxed font-medium">${q.text}</p>
+                        
+                        ${q.visualHTML ? `<div class="flex justify-center py-2">${q.visualHTML}</div>` : ''}
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg bg-slate-950/60 border ${isCorrect ? 'border-emerald-500/30' : 'border-rose-500/30'}">
+                                <span class="text-xs text-slate-400 block">คำตอบของคุณ:</span>
+                                <span class="font-semibold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'} mt-0.5 block">${userAnsText}</span>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-950/60 border border-emerald-500/30">
+                                <span class="text-xs text-slate-400 block">เฉลยที่ถูกต้อง:</span>
+                                <span class="font-semibold text-emerald-400 mt-0.5 block">${correctAnsText}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-amber-400/5 border border-amber-400/20 text-slate-300 leading-relaxed">
+                            <span class="text-amber-400 font-semibold block mb-1">💡 หลักการคิดและคำอธิบาย:</span>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                </details>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
